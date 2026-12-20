@@ -1,0 +1,31 @@
+VulnWatch Trends 0.27 Beta 2 | Local, single-user edition
+
+Start with internet access and at least 5 GiB free for the Essential profile.
+Extract the whole ZIP into a new local folder. Keep earlier releases separate.
+
+WINDOWS 11 x64 | Standard user
+1. If you do not have standard Python 3.14 x64, get it from
+   https://www.python.org/downloads/windows/
+   Install for your account only. Include pip and venv. Use the default
+   user location or make Python available via py or PATH. Avoid the
+   embeddable, ARM64, 32-bit and free-threaded builds for this beta.
+2. Right-click the VulnWatch ZIP and choose Extract All. Open the extracted
+   folder and double-click Start VulnWatch.cmd. Leave its window open.
+   No administrator access, PowerShell configuration or WSL is needed.
+   If your organization blocks scripts or software, follow its policy.
+3. The first launch installs libraries. Use the same launcher next time.
+   Your data and libraries stay in %LOCALAPPDATA%\VulnWatchTrends\Beta2
+   even if you move or remove the extracted folder.
+
+UBUNTU 26.04 | Python 3.14
+Open a terminal in the extracted folder and run bash run.sh
+If prerequisites are missing, install python3.14 and python3.14-venv
+through your package manager. Run VulnWatch as your normal user.
+
+YOUR FIRST BRIEFING
+1. If the browser does not open, visit http://127.0.0.1:8529/
+2. Select Build My Briefing and allow several minutes for the feeds.
+3. Pick a vendor or type a product and select Create My Watchlist.
+   Choose All KEV to explore first. No account or API key is required.
+4. Stop with Ctrl+C in the launcher window after any updates finish.
+See README.md for recovery, privacy and limits. Use BETA-TEST.txt for feedback.

@@ -1,0 +1,24 @@
+VulnWatch Trends 0.27 Beta 2 • First-use check
+
+Please start with START-HERE.txt. Try the first three tasks before reading
+the longer guide. Note any step where you need help.
+
+1. Install the app in a new folder and build your first briefing.
+2. Follow a vendor or product you actually use.
+3. Open a matching CVE. Can you explain why it appeared?
+4. Try 7d and All. Find one CVE again using Filters.
+5. Restart the app and check that your Watchlist is still there.
+6. Optional on another day: refresh the data and check what changed.
+
+Feedback
+Windows or Ubuntu version and Python version:
+Windows standard account launch without elevation (yes/no):
+Did the browser open automatically?
+Time from starting setup to seeing useful results:
+First confusing step or unexpected result:
+What did you expect instead?
+Would you use it again? Why?
+
+Send feedback to the person who shared this beta. Remove organization names,
+private software lists, local folder paths and other sensitive details from
+screenshots. Please do not send your data folder, logs or backup files.

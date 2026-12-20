@@ -1,0 +1,70 @@
+# VulnWatch - Git exclusions
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime data and personal state
+/data/
+/state/
+/backups/
+/output/
+
+# Generated QA artifacts
+/qa/extracted/
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*-journal
+
+# Downloaded datasets and release archives
+*.zip
+*.gz
+*.tar
+*.7z
+
+# Logs
+*.log
+
+# Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+/qa/prefs/
+/qa/prefs/
+/qa/comparison/
