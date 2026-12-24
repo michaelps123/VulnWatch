@@ -12,7 +12,7 @@ VulnWatch grew out of my data analytics graduation capstone, **ExploitSignal**, 
 
 The project extends that research into a practical, local-first application. As a vulnerability management practitioner, I wanted to explore how public vulnerability data can be transformed into a smaller, evidence-backed set of disclosures worth analyst attention, while also providing a way to study longer-term vulnerability trends.
 
-VulnWatch is both an applied data analytics project and a tool for daily vulnerability intelligence. It has been developed iteratively through collaboration with ChatGPT, combining domain expertise, product design, AI-assisted software development, testing and source review.
+VulnWatch is both an applied data analytics project and a tool for daily vulnerability intelligence. It has been developed iteratively, combining domain expertise, product design, agentic software development, testing and source review.
 
 ## What VulnWatch does
 
