@@ -1,12 +1,12 @@
 # VulnWatch Trends
 
-**Vulnerability intelligence and analytics for security practitioners.**
+VulnWatch Trends lets you build **custom watchlists** to monitor newly published vulnerabilities in the software you use. It collects CVE records, CISA’s Known Exploited Vulnerabilities (KEV) catalog, and FIRST’s EPSS scores on your computer. **My Briefing** shows which vulnerabilities match your watchlists, which are known to be exploited, and how their likelihood of exploitation has changed.
 
 [Explore the project showcase](https://vulnwatch-demo.wakingclay16.chatgpt.site/) · [Beta 2 source](https://github.com/michaelps123/VulnWatch/tree/v0.27-beta.2) · [Development backlog](https://github.com/michaelps123/VulnWatch/issues)
 
 ## Try it locally
 
-VulnWatch Trends uses CVE records, CISA KEV, FIRST EPSS and optional NVD enrichment to explain which disclosures match the products you follow and what changed. It does not scan your devices or confirm that an installed version is vulnerable.
+VulnWatch Trends supports optional NVD enrichment. It does not scan your devices or confirm that an installed version is vulnerable.
 
 **VulnWatch Trends 1.0.0** · [Install or upgrade](docs/INSTALL.md) · [Release notes](docs/RELEASE-NOTES.md) · [Security review](docs/SECURITY.md)
 
