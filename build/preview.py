@@ -15,7 +15,7 @@ commit = git('rev-parse', 'HEAD').decode().strip()
 versioned = len(sys.argv)==3
 if versioned:
     tag=sys.argv[2]
-    if not re.fullmatch(r"v1\.0\.0-release",tag) or git("rev-parse","refs/tags/"+tag+"^{commit}").decode().strip()!=commit:
+    if not re.fullmatch(r"v1\.0\.0-final",tag) or git("rev-parse","refs/tags/"+tag+"^{commit}").decode().strip()!=commit:
         raise SystemExit("Check out the reviewed tag first")
 allowed = re.compile(r'(README\.md|LICENSE|\.gitattributes|\.gitignore|(background|install|run)\.sh|'
                      r'(app|tests|build)/[A-Za-z0-9_]+\.py|docs/[A-Za-z0-9_-]+\.md|'

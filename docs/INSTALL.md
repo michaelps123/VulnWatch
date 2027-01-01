@@ -10,7 +10,7 @@ Download **VulnWatch-Trends-v1.0-Windows-x64.exe** and run it once under your ow
 Get-FileHash .\VulnWatch-Trends-v1.0-Windows-x64.exe -Algorithm SHA256
 ```
 
-Compare the result with the installer entry in a trusted copy of `SHA256SUMS.txt`. Stop on a mismatch. Keep the third-party notices with the installer. Review the separate Microsoft runtime terms during setup. The app and its matching source are available under the MIT License. Use Download Source in the sidebar to get the source offline.
+Compare the result with the installer entry in a trusted copy of `SHA256SUMS.txt`. Stop on a mismatch. Keep the third-party notices with the installer. Review the separate Microsoft runtime terms during setup. The app and its matching source are available under the MIT License. Use Download Source at the bottom of the sidebar to get the source offline.
 
 On a fresh install choose **Build My Briefing**. Leave the window open for 10 minutes or longer. Use the displayed disk estimate. Once the catalog is ready, add the products you use to Watchlists. Open the desktop shortcut to return. The dashboard listens locally at http://127.0.0.1:8537/.
 

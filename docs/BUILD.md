@@ -51,4 +51,4 @@ python3 build/check_windows.py /path/payload/runtime/lib
 
 The Windows metadata check requires packaging. Test a fresh Ubuntu install with bash install.sh, including pip check, then run the isolated suite. Use the Windows installer on a disposable Windows account for final acceptance. Rehearse removal in Wine using build/check.py. Wine 10 lacks a runtime function used by NumPy. The Wine check validates the real foreground and background CLI configuration with a mocked server. Check actual page rendering on native Windows. Preserve the previous release and a verified Complete backup.
 
-For versioned exports run python3 build/preview.py ../output v1.0.0-release with the exact reviewed local tag checked out.
+For versioned exports run python3 build/preview.py ../output v1.0.0-final with the exact reviewed local tag checked out.

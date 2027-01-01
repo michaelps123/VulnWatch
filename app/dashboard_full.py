@@ -29,11 +29,10 @@ def source_notice():
             st.caption('You may share and modify VulnWatch Trends under the MIT License. See the full terms below.')
             st.text_area('MIT License',(root/'LICENSE').read_text(encoding='utf-8'),
                          height=220,disabled=True)
-source_notice()
 managed=os.getenv('VULNWATCH_MANAGED')=='1'
 if managed:
     import manage_view
-    manage_view.setup()
+    manage_view.setup(source_notice)
 from drilldown import route
 route()
 from navigation import header
@@ -63,6 +62,8 @@ def render(db):
             manage_view.refresh_panel()
         st.caption('VulnWatch Trends · 1.0.0')
     storage_info=storage_view.sidebar(db,path)
+    st.sidebar.divider()
+    source_notice()
     feeds=feed_dates(sources)
     src=sources[sources.kind=='CVE'].iloc[0]
     if tab!='Watchlists': st.session_state.pop('watch_draft',None)

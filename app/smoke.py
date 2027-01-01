@@ -6,6 +6,8 @@ app=AppTest.from_file('dashboard_full.py',default_timeout=150)
 def check(name):
     assert not app.exception and not app.error,(name,[e.message for e in app.exception],app.error)
     assert len(app.sidebar.radio)==1 and len(app.sidebar.caption)>=5,name
+    assert app.sidebar[0].label=='View',name
+    assert app.sidebar[len(app.sidebar.children)-1].label=='License and redistribution',name
     assert len(app.get('popover'))==1,name
     charts=app.get('plotly_chart')
     print(name,'OK',len(charts),'charts',flush=True)

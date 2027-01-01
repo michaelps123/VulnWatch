@@ -241,14 +241,18 @@ def retention_panel(c):
                 start('cleanup',token)
                 st.rerun()
 
-def setup():
+def setup(sidebar_footer=None):
     c=m.config()
     if c['active'] and not (Path(c['active'])/m.CURRENT).is_file():
         st.error('The selected data folder is unavailable. Reconnect the drive or restore a backup below.')
         configure(False,section='Backups')
+        if sidebar_footer:
+            sidebar_footer()
         st.stop()
     if not c['active']:
         configure(True)
+        if sidebar_footer:
+            sidebar_footer()
         st.stop()
     root=Path(c['active'])
     if st.session_state.get('active_release')!=str(root):
