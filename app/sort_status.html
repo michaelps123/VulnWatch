@@ -1,0 +1,49 @@
+<style>
+.vw-order { display:flex; align-items:baseline; flex-wrap:wrap; gap:.45rem;
+ font-size:.82rem; line-height:1.45; padding:.06rem 0 .36rem; color:var(--st-text-color,inherit) }
+.vw-order span:empty {display:none}
+.vw-order span { opacity:.72 }
+.vw-order strong { font-weight:600 }
+.vw-order[data-active] strong { color:inherit }
+</style>
+<script>
+(() => {
+  // The native grid exposes the same arrow-prefixed labels to assistive technology
+  // that it paints on its canvas. Observe those labels, never inspect row contents.
+  if (window.vwSortStatus) { window.vwSortStatus(); return; }
+  const defaults = new WeakMap();
+  function sync() {
+    for (const tag of document.querySelectorAll('.vw-order')) {
+      const scope = tag.closest('[data-testid="stVerticalBlock"]');
+      const table = scope?.querySelector('[data-testid="stDataFrame"]');
+      const output = tag.querySelector('strong');
+      if (!output || !table) continue;
+      if (!defaults.has(output)) defaults.set(output, output.textContent);
+      const headers = [...table.querySelectorAll('th[role="columnheader"]')];
+      if (!headers.length) continue;
+      const active = headers.find(h => /^[↑↓] /.test(h.textContent));
+      let text = defaults.get(output);
+      if (active) {
+        const raw = active.textContent;
+        text = (raw.slice(2).trim() || 'Index') + (raw[0]==='↑'?' ↑ Ascending':' ↓ Descending');
+        tag.dataset.column = active.getAttribute('aria-colindex');
+      } else if (tag.dataset.column && !headers.some(h=>h.getAttribute('aria-colindex')===tag.dataset.column)) {
+        // Horizontal scrolling can temporarily unmount the selected header.
+        continue;
+      } else delete tag.dataset.column;
+      tag.toggleAttribute('data-active',!!active);
+      const prefix = !active && ['Original order','No rows'].includes(text) ? '' : 'Sorted by';
+      if (tag.firstElementChild.textContent !== prefix) tag.firstElementChild.textContent=prefix;
+      if (output.textContent !== text) output.textContent=text;
+    }
+  }
+  let queued=false;
+  const schedule=()=>{ if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;sync()})} };
+  window.vwSortStatus=schedule;
+  new MutationObserver(changes=>{
+    if (changes.some(c=>c.target.nodeType===3 ? c.target.parentElement?.closest('th') :
+        !c.target.closest?.('.vw-order,tbody,.js-plotly-plot'))) schedule();
+  }).observe(document.body,{childList:true,characterData:true,subtree:true});
+  schedule();
+})();
+</script>

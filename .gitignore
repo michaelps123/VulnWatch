@@ -53,7 +53,7 @@ htmlcov/
 *.key
 
 # Build artifacts
-build/
+/build/output/
 dist/
 *.egg-info/
 
@@ -66,5 +66,20 @@ dist/
 Thumbs.db
 Desktop.ini
 /qa/prefs/
-/qa/prefs/
 /qa/comparison/
+
+# Per-user data, QA installations and release staging
+/local/
+/runs/
+/app/local/
+/app/runs/
+/app/data/
+/app/backups/
+/app/state/
+/qa/runtime/
+/qa/wine-prefix/
+/qa/win/
+/payload/
+/releases/
+*.exe
+*.whl
